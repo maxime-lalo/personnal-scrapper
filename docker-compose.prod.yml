@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  ygg-torznab:
+    image: ghcr.io/maxime-lalo/personnal-scrapper:latest
+    container_name: ygg-torznab
+    networks:
+      - ingress
+    environment:
+      - FLARESOLVERR_URL=http://flaresolverr:8191
+      - YGG_USERNAME=${YGG_USERNAME}
+      - YGG_PASSWORD=${YGG_PASSWORD}
+      - TORZNAB_API_KEY=${TORZNAB_API_KEY:-changeme}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - COOKIE_FILE=/app/data/cookie.json
+    volumes:
+      - /basepool/config/ygg-torznab:/app/data
+    restart: unless-stopped
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+networks:
+  ingress:
+    external: true
